@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Edit Instrument{% endblock %}
+
+{% block content %}
+    <h1>🎸 Edit Instrument</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Instrument Name:</label>
+            <input type="text" name="name" value="{{ company.name }}" required>
+        </div>
+        <div class="form-group">
+            <label>Brand:</label>
+            <input type="text" name="brand" value="{{ company.brand }}" required>
+        </div>
+        <div class="form-group">
+            <label>Price:</label>
+            <input type="number" name="price" step="0.01" value="{{ company.price }}" required>
+        </div>
+        <button type="submit" class="btn btn-warning">Update Instrument</button>
+        <a href="{% url 'company_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}

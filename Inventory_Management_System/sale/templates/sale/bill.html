@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sale Bill{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
+    <h2 style="text-align: center; color: #333;">🧾 Sales Invoice</h2>
+    <hr>
+    <p><strong>Bill No:</strong> {{ bill.bill_no }}</p>
+    <p><strong>Date:</strong> {{ bill.date }}</p>
+    <hr>
+    <table class="table">
+      <thead><tr><th>Product Name</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        {% for it in bill.items %}
+          <tr>
+            <td>{{ it.product.name }}</td>
+            <td>{{ it.qty }}</td>
+            <td>₹{{ it.product.price|floatformat:2 }}</td>
+            <td>₹{{ it.subtotal|floatformat:2 }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <h3 style="text-align: right; color: #e74c3c;">Total: **₹{{ bill.total|floatformat:2 }}**</h3>
+    <hr>
+    <div style="text-align: center; margin-top: 20px;">
+        <button onclick="window.print()" class="btn btn-primary">🖨️ Print Bill</button>
+        <a href="{% url 'product_list' %}" class="btn btn-secondary">🏠 Back to Shop</a>
+    </div>
+</div>
+{% endblock %}

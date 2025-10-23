@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Details{% endblock %}
+
+{% block content %}
+<h1>✅ Order Confirmation</h1>
+
+<div style="background: #d4edda; padding: 1.5rem; border-radius: 5px; border: 1px solid #c3e6cb; margin-bottom: 2rem;">
+    <h2 style="color: #155724; margin: 0;">Thank you for your order!</h2>
+    <p style="color: #155724; margin: 0.5rem 0 0 0;">Order #{{ sale.id }} has been placed successfully.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div>
+        <h3>Customer Information</h3>
+        <p><strong>Name:</strong> {{ sale.customer_name }}</p>
+        {% if sale.customer_email %}
+        <p><strong>Email:</strong> {{ sale.customer_email }}</p>
+        {% endif %}
+        {% if sale.customer_phone %}
+        <p><strong>Phone:</strong> {{ sale.customer_phone }}</p>
+        {% endif %}
+        <p><strong>Order Date:</strong> {{ sale.sale_date|date:"F d, Y - h:i A" }}</p>
+        <p><strong>Status:</strong> <span style="color: #27ae60; font-weight: bold;">{{ sale.get_status_display }}</span></p>
+    </div>
+
+    <div>
+        <h3>Order Summary</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in sale_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>₹{{ item.subtotal }}</td>
+                </tr>
+                {% endfor %}
+                <tr style="font-weight: bold; background: #f0f0f0;">
+                    <td colspan="3">Total Amount</td>
+                    <td>₹{{ sale.total_amount }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'shop' %}" class="btn">Continue Shopping</a>
+    <a href="{% url 'sale_list' %}" class="btn btn-secondary">View All Orders</a>
+    <button onclick="window.print()" class="btn btn-secondary">Print Invoice</button>
+</div>
+
+{% endblock %}

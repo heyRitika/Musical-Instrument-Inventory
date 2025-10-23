@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Purchase History{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>🛒 Purchase History</h1>
+    <a href="{% url 'add_purchase' %}" class="btn btn-success">Add New Purchase</a>
+    <a href="{% url 'home' %}" class="btn btn-secondary">Back to Dashboard</a>
+    
+    {% if purchases %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Supplier</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in purchases %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.product.name }}</td>
+                <td>{{ p.quantity }}</td>
+                <td>{{ p.supplier }}</td>
+                <td>{{ p.purchase_date|date:"Y-m-d H:i" }}</td>
+                <td>
+                    <a href="{% url 'delete_purchase' p.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this purchase record?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No purchase records found yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Custom styling specific to the dashboard cards */
+    .container {
+        background: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    h1 {
+        text-align: center;
+        color: #34495e;
+        margin-bottom: 30px;
+        font-size: 2.5em;
+        padding: 0 20px;
+    }
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        padding: 20px;
+    }
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s ease-in-out;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .card h2 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid;
+        font-size: 1.8em;
+    }
+    .card.company h2 { border-color: #3498db; color: #3498db; }
+    .card.product h2 { border-color: #2ecc71; color: #2ecc71; }
+    .card.purchase h2 { border-color: #e74c3c; color: #e74c3c; }
+    .card.sale h2 { border-color: #f39c12; color: #f39c12; }
+    
+    .btn-dashboard {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin: 15px 0 5px;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.1em;
+        cursor: pointer;
+    }
+    .btn-company { background: #3498db; }
+    .btn-product { background: #2ecc71; }
+    .btn-purchase { background: #e74c3c; }
+    .btn-sale { background: #f39c12; }
+    .btn-dashboard:hover { opacity: 0.9; }
+</style>
+{% endblock %}
+
+{% block content %}
+    <h1>🎸 Musical Instrument Inventory & E-commerce Hub</h1>
+    <div class="card-grid">
+        <div class="card company">
+            <h2>🎵 Instruments</h2>
+            <p>All instrument types and brands</p>
+            <a href="{% url 'company_list' %}" class="btn btn-dashboard btn-company">Manage Instruments</a>
+        </div>
+        <div class="card product">
+            <h2>📦 Products (E-Shop View)</h2>
+            <p>Available products/accessories</p>
+            <a href="{% url 'product_list' %}" class="btn btn-dashboard btn-product">Browse E-Shop</a>
+        </div>
+        <div class="card purchase">
+            <h2>🛒 Stock Management</h2>
+            <p>Add new stock quantities</p>
+            <a href="{% url 'add_stock' %}" class="btn btn-dashboard btn-purchase">Add Stock</a>
+        </div>
+        <div class="card sale">
+            <h2>💰 Sales & Billing</h2>
+            <p>customer orders, view cart, and checkout/bill generation.</p>
+            <a href="{% url 'view_cart' %}" class="btn btn-dashboard btn-sale">Go to Cart</a>
+        </div>
+    </div>
+{% endblock %}

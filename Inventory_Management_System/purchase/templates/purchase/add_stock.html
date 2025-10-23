@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Add Stock (Purchase){% endblock %}
+
+{% block content %}
+
+<h2>🛒 Add Stock (Purchase/Inventory Inbound)</h2>
+
+{% if products %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        <label>Product:</label>
+        <select name="product" required>
+            {% for p in products %}
+            <option value="{{ p.id }}">{{ p.name }} (Current Stock: {{ p.stock }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Quantity to Add:</label>
+        <input type="number" name="quantity" min="1" required>
+    </div>
+    <div class="form-group">
+        <label>Supplier/Source (Optional):</label>
+        <input type="text" name="supplier" placeholder="e.g. Local Distributor">
+    </div>
+    
+    <button type="submit" class="btn btn-purchase" style="background: #e74c3c;">Add Stock</button>
+</form>
+{% else %}
+<p>No products available. Please <a href="{% url 'add_product' %}">add a product</a> first.</p>
+{% endif %}
+
+{% endblock %}

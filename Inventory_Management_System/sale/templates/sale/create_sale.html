@@ -1,0 +1,25 @@
+<h2>Create Sale (Billing)</h2>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if products %}
+<form method="POST">
+    {% csrf_token %}
+    Product:
+    <select name="product" required>
+        {% for p in products %}
+        <option value="{{ p.id }}">{{ p.name }} (Stock: {{ p.stock }})</option>
+        {% endfor %}
+    </select><br><br>
+    Quantity to Sell: <input type="number" name="quantity" required><br><br>
+    <button type="submit" class="btn">Sell Product</button>
+</form>
+{% else %}
+<p>No products available. Add a product first.</p>
+{% endif %}
+
+<a href="{% url 'product_list' %}">
+    <button class="btn back-btn">Back to Product List</button>
+</a>

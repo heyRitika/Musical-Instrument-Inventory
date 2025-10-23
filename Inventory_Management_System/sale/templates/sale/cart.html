@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Your Shopping Cart{% endblock %}
+
+{% block content %}
+<h2>💰 Your Shopping Cart</h2>
+{% if items %}
+<table class="table">
+  <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr></thead>
+  <tbody>
+    {% for it in items %}
+      <tr>
+        <td>{{ it.name }}</td>
+        <td>
+          <form method="post" action="{% url 'change_quantity' it.product_id %}" style="display: inline-flex; align-items: center;">
+            {% csrf_token %}
+            <input type="number" name="qty" value="{{ it.qty }}" min="1" style="width: 60px; margin-right: 5px;" />
+            <button class="btn btn-sm btn-primary">Update</button>
+          </form>
+        </td>
+        <td>₹{{ it.price|floatformat:2 }}</td>
+        <td>₹{{ it.subtotal|floatformat:2 }}</td>
+        <td><a class="btn btn-sm btn-danger" href="{% url 'remove_from_cart' it.product_id %}">Remove</a></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<h4 style="text-align: right; margin-top: 20px;">Total: **₹{{ total|floatformat:2 }}**</h4>
+<a class="btn btn-success" href="{% url 'checkout' %}">🛒 Checkout & Generate Bill</a>
+<a class="btn btn-secondary" href="{% url 'product_list' %}" style="margin-left: 10px;">⬅️ Continue Shopping</a>
+{% else %}
+  <p>Your cart is empty. <a href="{% url 'product_list' %}">Go to the Shop</a> to add products.</p>
+{% endif %}
+{% endblock %}

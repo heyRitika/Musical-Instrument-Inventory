@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Add Instrument{% endblock %}
+
+{% block content %}
+    <h1>🎵 Add New Instrument</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Instrument Name:</label>
+            <input type="text" name="name" placeholder="Enter the type of instrument (e.g., Guitar)" required>
+        </div>
+        <div class="form-group">
+            <label>Brand:</label>
+            <input type="text" name="brand" placeholder="Enter the brand/manufacturer (e.g., Fender)" required>
+        </div>
+        <div class="form-group">
+            <label>Base Price:</label>
+            <input type="number" name="price" step="0.01" placeholder="Enter the base price" required>
+        </div>
+        <button type="submit" class="btn btn-success">Save Instrument</button>
+        <a href="{% url 'company_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}
